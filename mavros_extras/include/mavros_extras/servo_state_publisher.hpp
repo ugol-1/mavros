@@ -17,7 +17,7 @@
 #define MAVROS_EXTRAS__SERVO_STATE_PUBLISHER_HPP_
 
 #include <yaml-cpp/yaml.h>
-#include <urdf/model.h>
+#include <urdf/model.hpp>
 
 #include <algorithm>
 #include <memory>

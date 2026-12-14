@@ -16,9 +16,9 @@
  * @{
  */
 
-#include <message_filters/subscriber.h>
-#include <message_filters/synchronizer.h>
-#include <message_filters/sync_policies/approximate_time.h>
+#include <message_filters/subscriber.hpp>
+#include <message_filters/synchronizer.hpp>
+#include <message_filters/sync_policies/approximate_time.hpp>
 
 #include <memory>
 
@@ -82,13 +82,13 @@ public:
           /**
            * @brief Use message_filters to sync attitude and thrust msg coming from different topics
            */
-          pose_sub.subscribe(node, "~/attitude", qos.get_rmw_qos_profile());
+          pose_sub.subscribe(node, "~/attitude", qos);
 
           sync_pose = std::make_unique<SyncPoseThrust>(SyncPoseThrustPolicy(10), pose_sub, th_sub);
           sync_pose->registerCallback(&SetpointAttitudePlugin::attitude_pose_cb, this);
 
         } else {
-          twist_sub.subscribe(node, "~/cmd_vel", qos.get_rmw_qos_profile());
+          twist_sub.subscribe(node, "~/cmd_vel", qos);
 
           sync_twist =
           std::make_unique<SyncTwistThrust>(SyncTwistThrustPolicy(10), twist_sub, th_sub);
@@ -97,7 +97,7 @@ public:
       });
 
     // thrust msg subscriber to sync
-    th_sub.subscribe(node, "~/thrust", qos.get_rmw_qos_profile());
+    th_sub.subscribe(node, "~/thrust", qos);
   }
 
   Subscriptions get_subscriptions() override

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 4.2.3)
 project(mavros)
 
 # Default to C++20
@@ -104,20 +104,20 @@ add_library(mavros SHARED
   src/lib/uas_timesync.cpp
   # [[[end]]] (checksum: 3239d16fc87982964694f18425f297b1)
 )
-ament_target_dependencies(mavros
-  rclcpp
-  rclcpp_components
-  rcpputils
+target_link_libraries(mavros
+  rclcpp::rclcpp
+  rclcpp_components::component
+  rcpputils::rcpputils
   #class_loader
-  sensor_msgs
-  pluginlib
-  mavros_msgs
-  libmavconn
+  ${sensor_msgs_TARGETS}
+  pluginlib::pluginlib
+  ${mavros_msgs_TARGETS}
+  libmavconn::mavconn
   #console_bridge
-  diagnostic_updater
-  tf2_ros
-  tf2_eigen
-  Eigen3
+  diagnostic_updater::diagnostic_updater
+  tf2_ros::tf2_ros
+  tf2_eigen::tf2_eigen
+  Eigen3::Eigen
 )
 target_include_directories(mavros PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -164,26 +164,26 @@ add_dependencies(mavros_plugins
 target_link_libraries(mavros_plugins
   mavros
 )
-ament_target_dependencies(mavros_plugins
-  angles
-  geometry_msgs
-  geographic_msgs
-  mavros_msgs
-  std_msgs
-  std_srvs
-  sensor_msgs
-  pluginlib
-  nav_msgs
-  trajectory_msgs
-  rclcpp
-  rclcpp_components
-  rcpputils
-  libmavconn
-  diagnostic_updater
-  tf2_ros
-  tf2_eigen
-  message_filters
-  Eigen3
+target_link_libraries(mavros_plugins
+  angles::angles
+  ${geometry_msgs_TARGETS}
+  ${geographic_msgs_TARGETS}
+  ${mavros_msgs_TARGETS}
+  ${std_msgs_TARGETS}
+  ${std_srvs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  pluginlib::pluginlib
+  ${nav_msgs_TARGETS}
+  ${trajectory_msgs_TARGETS}
+  rclcpp::rclcpp
+  rclcpp_components::component
+  rcpputils::rcpputils
+  libmavconn::mavconn
+  diagnostic_updater::diagnostic_updater
+  tf2_ros::tf2_ros
+  tf2_eigen::tf2_eigen
+  message_filters::message_filters
+  Eigen3::Eigen
 )
 pluginlib_export_plugin_description_file(mavros mavros_plugins.xml)
 
@@ -265,11 +265,11 @@ if(BUILD_TESTING)
 
   ament_add_gmock(mavros-router-test test/test_router.cpp)
   target_link_libraries(mavros-router-test mavros)
-  ament_target_dependencies(mavros-router-test mavros_msgs)
+  target_link_libraries(mavros-router-test ${mavros_msgs_TARGETS})
 
   ament_add_gmock(mavros-uas-test test/test_uas.cpp)
   target_link_libraries(mavros-uas-test mavros)
-  ament_target_dependencies(mavros-uas-test mavros_msgs)
+  target_link_libraries(mavros-uas-test ${mavros_msgs_TARGETS})
 
   ament_add_pytest_test(mavros_py_test test/mavros_py
     PYTHON_EXECUTABLE "${PYTHON_EXECUTABLE}"

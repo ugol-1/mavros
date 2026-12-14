@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 4.2.3)
 project(mavros_extras)
 
 # Default to C++20
@@ -125,26 +125,26 @@ add_library(mavros_extras_plugins SHARED
   src/plugins/wheel_odometry.cpp
   # [[[end]]] (checksum: 1f8cd51fa90b89b27ee35d276b5f8c83)
 )
-ament_target_dependencies(mavros_extras_plugins
-  angles
-  geometry_msgs
-  geographic_msgs
-  mavros_msgs
-  std_msgs
-  std_srvs
-  sensor_msgs
-  pluginlib
-  nav_msgs
-  trajectory_msgs
-  rclcpp
-  rclcpp_components
-  rcpputils
-  libmavconn
-  diagnostic_updater
-  tf2_ros
-  tf2_eigen
-  message_filters
-  Eigen3
+target_link_libraries(mavros_extras_plugins
+  angles::angles
+  ${geometry_msgs_TARGETS}
+  ${geographic_msgs_TARGETS}
+  ${mavros_msgs_TARGETS}
+  ${std_msgs_TARGETS}
+  ${std_srvs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  pluginlib::pluginlib
+  ${nav_msgs_TARGETS}
+  ${trajectory_msgs_TARGETS}
+  rclcpp::rclcpp
+  rclcpp_components::component
+  rcpputils::rcpputils
+  libmavconn::mavconn
+  diagnostic_updater::diagnostic_updater
+  tf2_ros::tf2_ros
+  tf2_eigen::tf2_eigen
+  message_filters::message_filters
+  Eigen3::Eigen
 )
 target_link_libraries(mavros_extras_plugins
   mavros::mavros
@@ -159,15 +159,14 @@ add_library(mavros_extras SHARED
   src/lib/servo_state_publisher.cpp
   # [[[end]]] (checksum: a3ce43c71c567f697861bcbcd0f25aa3)
 )
-ament_target_dependencies(mavros_extras
-  rclcpp
-  rclcpp_components
-  std_msgs
-  sensor_msgs
-  mavros_msgs
+target_link_libraries(mavros_extras
+  rclcpp::rclcpp
+  rclcpp_components::component
+  ${std_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${mavros_msgs_TARGETS}
   #console_bridge
-  yaml_cpp_vendor
-  urdf
+  urdf::urdf
 )
 rclcpp_components_register_node(mavros_extras PLUGIN "mavros::extras::ServoStatePublisher" EXECUTABLE servo_state_publisher)
 

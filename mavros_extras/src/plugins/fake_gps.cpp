@@ -337,7 +337,7 @@ private:
       hil_gps.time_usec = get_time_usec(stamp);                 // [useconds]
       hil_gps.lat = geodetic.x() * 1e7;                         // [degrees * 1e7]
       hil_gps.lon = geodetic.y() * 1e7;                         // [degrees * 1e7]
-      hil_gps.alt = (geodetic.z() + GeographicLib::Geoid::ELLIPSOIDTOGEOID *
+      hil_gps.alt = (geodetic.z() + static_cast<double>(GeographicLib::Geoid::ELLIPSOIDTOGEOID) *
         (*uas->data.egm96_5)(geodetic.x(), geodetic.y())) * 1e3;    // [meters * 1e3]
       hil_gps.vel = vel.block<2, 1>(0, 0).norm();               // [cm/s]
       hil_gps.vn = vel.x();                                     // [cm/s]
@@ -384,7 +384,7 @@ private:
       gps_input.vert_accuracy = vert_accuracy;          // [m] will either use the static parameter value, or the dynamic covariance from function mocap_pose_cov_cb() bellow  // NOLINT
       gps_input.lat = geodetic.x() * 1e7;               // [degrees * 1e7]
       gps_input.lon = geodetic.y() * 1e7;               // [degrees * 1e7]
-      gps_input.alt = (geodetic.z() + GeographicLib::Geoid::ELLIPSOIDTOGEOID *
+      gps_input.alt = (geodetic.z() + static_cast<double>(GeographicLib::Geoid::ELLIPSOIDTOGEOID) *
         (*uas->data.egm96_5)(geodetic.x(), geodetic.y()));  // [meters]
       gps_input.vn = vel.x();                               // [m/s]
       gps_input.ve = vel.y();                               // [m/s]
